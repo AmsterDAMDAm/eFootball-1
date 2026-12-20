@@ -494,8 +494,8 @@ h1{font-size:24px;font-weight:750;}
     </div>
     <span class="order-label">Ordenar por</span>
     <div class="sort-group">
-      <button class="sort-btn active" onclick="setSort('score')">Puntuación</button>
-      <button class="sort-btn" onclick="setSort('alpha')">Alfabético</button>
+      <button class="sort-btn" onclick="setSort('score')">Puntuación</button>
+      <button class="sort-btn active" onclick="setSort('alpha')">Alfabético</button>
     </div>
   </div>
 
@@ -786,7 +786,7 @@ const allSkills = [
 ];
 const MAX = 15;
 const CAT_ORDER = ['Habilidades defensivas','Habilidades de regate','Habilidades de pase','Habilidades de tiro','Otras habilidades'];
-let currentCat = 'Todas', currentSort = 'score', darkMode = true;
+let currentCat = 'Todas', currentSort = 'alpha', darkMode = true;
 let chartInstance = null;
 let chartVisible = false;
 
@@ -961,9 +961,9 @@ function render() {
   const sorted = [...filtered].sort((a,b) => {
     if (currentSort==='score') {
       const sa=getScore(a[0])??-1, sb=getScore(b[0])??-1;
-      return sb-sa || a[0].localeCompare(b[0]);
+      return sb-sa || a[0].localeCompare(b[0],'es');
     }
-    return a[0].localeCompare(b[0]);
+    return a[0].localeCompare(b[0],'es');
   });
 
   const content = document.getElementById('content');

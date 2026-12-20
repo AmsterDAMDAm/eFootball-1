@@ -7,6 +7,13 @@
 <link rel="icon" href="https://i.imgur.com/0veeKSh.png" type="image/png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+(function(){
+  var q=matchMedia('(max-width:640px),(pointer:coarse) and (max-height:500px)'),t=matchMedia('(max-width:1024px)');
+  function d(){document.documentElement.dataset.device=q.matches?'mobile':t.matches?'tablet':'desktop';}
+  d();[q,t].forEach(function(m){m.addEventListener?m.addEventListener('change',d):m.addListener(d);});
+})();
+</script>
 <style>
   :root {
     --bg:#eef0f4;--surface:#ffffff;--surface2:#f5f5f7;
@@ -241,14 +248,6 @@
   .cfg-category-title .cfg-chevron{position:absolute;right:14px;font-size:13px;transition:transform 0.28s var(--spring);}
   .cfg-category.collapsed .cfg-chevron{transform:rotate(-90deg);}
   .cfg-category.collapsed .cfg-body{display:none;}
-  .cfg-category.pantalla .cfg-category-title{color:#0071e3;background:linear-gradient(var(--glass),var(--glass)),radial-gradient(circle at 20% 20%, rgba(0,113,227,0.22), transparent 60%);}
-  .cfg-category.mando .cfg-category-title{color:#af52de;background:linear-gradient(var(--glass),var(--glass)),radial-gradient(circle at 20% 20%, rgba(175,82,222,0.22), transparent 60%);}
-  .cfg-category.sonido .cfg-category-title{color:#248a3d;background:linear-gradient(var(--glass),var(--glass)),radial-gradient(circle at 20% 20%, rgba(52,199,89,0.22), transparent 60%);}
-  .cfg-category.camara .cfg-category-title{color:#c93400;background:linear-gradient(var(--glass),var(--glass)),radial-gradient(circle at 20% 20%, rgba(255,149,0,0.22), transparent 60%);}
-  [data-mode=dark] .cfg-category.pantalla .cfg-category-title{color:#409cff;}
-  [data-mode=dark] .cfg-category.mando .cfg-category-title{color:#cb7bf5;}
-  [data-mode=dark] .cfg-category.sonido .cfg-category-title{color:#32d74b;}
-  [data-mode=dark] .cfg-category.camara .cfg-category-title{color:#ffb340;}
   .cfg-body{animation:riseIn 0.26s var(--smooth);}
   .cfg-section{
     border-radius:var(--radius);margin-bottom:10px;overflow:hidden;
@@ -288,16 +287,6 @@
   .mod-section.kits .mod-quote{border-left-color:rgba(36,138,61,0.35);}
   .mod-section.barsa .mod-quote{border-left-color:rgba(200,16,46,0.35);}
   .mod-section.balones .mod-quote{border-left-color:rgba(201,52,0,0.35);}
-  .mod-section.evomod .mod-section-title{color:#0071e3;}
-  .mod-section.kits .mod-section-title{color:#248a3d;}
-  .mod-section.barsa .mod-section-title{color:#c8102e;}
-  .mod-section.balones .mod-section-title{color:#c93400;}
-  [data-mode=dark] .mod-section.evomod .mod-section-title{color:#409cff;}
-  [data-mode=dark] .mod-section.kits .mod-section-title{color:#32d74b;}
-  [data-mode=dark] .mod-section.barsa .mod-section-title{color:#ff6961;}
-  [data-mode=dark] .mod-section.balones .mod-section-title{color:#ffb340;}
-  .mod-section.ps5 .mod-section-title{color:#5e5ce6;}
-  [data-mode=dark] .mod-section.ps5 .mod-section-title{color:#7d7aff;}
   .ps5-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;width:100%;}
   @media(max-width:420px){.ps5-grid{grid-template-columns:1fr;}}
   .ps5-grid .ctrl-row{padding:7px 0;border-bottom:0.5px solid var(--border);}
@@ -392,6 +381,103 @@
     *{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important;}
     body::before{animation:none;}
   }
+
+/* ================= DESIGN SYSTEM v2 ================= */
+/* Jerarquía: 1 título · 2 navegación · 3 herramientas (buscar/ordenar/filtrar) · 4 secciones · 5 tarjetas
+   Regla de color: el contorno completo de color = categoría (tarjetas, secciones, mods, ajustes). */
+:root{--r-lg:18px;--r-md:14px;--ctl:40px;--gap:12px;--ring:1.5px;}
+h1{font-size:24px;font-weight:750;}
+.container{max-width:1120px;padding:2rem 1.5rem 3rem;}
+.header-top{margin-bottom:1.25rem;}
+.btn,.sort-group,.stat-card,.chart-wrap,.cfg-section,.mod-section,.ctrl-panel,.page-nav,.toggle-chart-btn,#search,#desc-search{border:1px solid var(--border-strong);}
+.btn,#search,#desc-search,.toggle-chart-btn{min-height:var(--ctl);}
+.stat-card,.chart-wrap,.cfg-section,.mod-section,.ctrl-panel{border-radius:var(--r-lg);}
+
+/* segmentados: mismo estado activo en todas partes */
+.page-tab,.sort-btn,.pad-btn,.ctrl-tab{min-height:34px;display:inline-flex;align-items:center;justify-content:center;gap:6px;}
+.page-tab .short{display:none;}
+.page-tab i{font-size:15px;}
+.page-nav .page-tab.active,.sort-btn.active,.pad-btn.active,.ctrl-tab.active{background:var(--accent);color:#fff;box-shadow:0 3px 12px color-mix(in srgb,var(--accent) 45%,transparent);}
+.page-tab{font-size:13px;padding:8px 14px;}
+.order-label{font-size:11px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);}
+
+/* filtros (habilidades + descripción) */
+.filter-btn,.dfilter{--f:var(--c,var(--b,var(--accent)));border:var(--ring) solid var(--border-strong);min-height:36px;display:inline-flex;align-items:center;gap:7px;color:var(--text2);}
+.filter-btn::before,.dfilter:not(:first-child)::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--f);flex-shrink:0;}
+.filter-btn:first-child::before{background:var(--text3);}
+.filter-btn.active,.dfilter.active{color:var(--text);font-weight:700;background:color-mix(in srgb,var(--f) 16%,var(--glass-strong));border-color:var(--f);box-shadow:0 3px 12px color-mix(in srgb,var(--f) 28%,transparent);}
+
+/* secciones: título con icono y total */
+.section{margin-bottom:1.75rem;}
+.section-title{font-size:12.5px;font-weight:750;color:var(--text);letter-spacing:.07em;gap:10px;padding:0 2px 10px;margin-bottom:12px;border-bottom:var(--ring) solid color-mix(in srgb,var(--b,var(--text3)) 40%,transparent);}
+.section-title i{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;font-size:15px;color:var(--b,var(--text2));background:color-mix(in srgb,var(--b,var(--text3)) 16%,transparent);}
+.section-count{margin-left:auto;font-size:11.5px;font-weight:700;letter-spacing:0;text-transform:none;padding:3px 10px;border-radius:980px;color:var(--b,var(--text2));background:color-mix(in srgb,var(--b,var(--text3)) 14%,transparent);}
+
+/* tarjetas de habilidad: contorno completo */
+.grid{grid-template-columns:repeat(3,1fr);gap:var(--gap);}
+.dgrid{grid-template-columns:repeat(2,1fr);gap:var(--gap);align-items:start;}
+.card,.dcard{--b:var(--accent);border:var(--ring) solid color-mix(in srgb,var(--b) 55%,transparent);border-left-width:var(--ring);border-radius:var(--r-md);padding:12px 16px;min-height:52px;
+  background:linear-gradient(color-mix(in srgb,var(--b) 6%,transparent),color-mix(in srgb,var(--b) 6%,transparent)),var(--glass);}
+.card:hover,.dcard:hover{border-color:var(--b);}
+.card.open,.dcard.open{border-color:var(--b);background:linear-gradient(color-mix(in srgb,var(--b) 11%,transparent),color-mix(in srgb,var(--b) 11%,transparent)),var(--glass-strong);}
+.card-name,.dc-name{font-size:14px;font-weight:650;}
+.count-badge{font-size:15px;font-weight:750;}
+.desc{font-size:12px;}
+.stat-val{font-size:28px;}
+.stats-row{grid-template-columns:repeat(3,1fr);gap:var(--gap);}
+.pending-title,.chart-title{font-size:12px;font-weight:750;letter-spacing:.07em;}
+
+/* ajustes: cabeceras alineadas, contorno por categoría */
+.cfg-category.pantalla{--b:#0a84ff}.cfg-category.mando{--b:#af52de}.cfg-category.sonido{--b:#34c759}.cfg-category.camara{--b:#ff9500}
+.mod-section.evomod{--b:#0a84ff}.mod-section.kits{--b:#34c759}.mod-section.barsa{--b:#e5304f}.mod-section.balones{--b:#ff9500}.mod-section.ps5{--b:#5e5ce6}
+.cfg-category .cfg-category-title,.mod-section .mod-section-title{justify-content:flex-start;text-align:left;font-size:14px;font-weight:700;color:var(--text);padding:14px 16px;gap:10px;}
+.cfg-category .cfg-category-title{border:var(--ring) solid color-mix(in srgb,var(--b) 55%,transparent);background:linear-gradient(color-mix(in srgb,var(--b) 8%,transparent),color-mix(in srgb,var(--b) 8%,transparent)),var(--glass);}
+.cfg-category-title .cfg-title-icon{gap:10px;}
+.cfg-title-icon i,.mod-section-title i{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;font-size:15px;color:var(--b);background:color-mix(in srgb,var(--b) 16%,transparent);}
+.mod-section{border:var(--ring) solid color-mix(in srgb,var(--b) 50%,transparent);}
+.cfg-body{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap);align-items:start;}
+.cfg-section{margin-bottom:0;}
+#page-mods{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap);align-items:start;}
+#page-mods .mod-section{margin-bottom:0;}#page-mods .ps5,#page-mods .dark-toggle-wrap{grid-column:1/-1;}
+.cfg-section-title{font-size:12px;color:var(--text2);}
+.cfg-key,.cfg-val,.ctrl-action{font-size:13px;}
+
+/* ===== TABLET: 2 columnas, aire, controles en una línea ===== */
+[data-device=tablet] .container{padding:1.75rem 1.25rem 3rem;}
+[data-device=tablet] .grid{grid-template-columns:repeat(2,1fr);}
+[data-device=tablet] .cfg-body,[data-device=tablet] #page-mods{grid-template-columns:1fr;}
+[data-device=tablet] .page-tab .full{display:none;}[data-device=tablet] .page-tab .short{display:inline;}
+[data-device=tablet] .page-tab{flex:1;}
+
+/* ===== MÓVIL: barra inferior, 1 columna, chips con scroll ===== */
+[data-device=mobile] .container{padding:1.25rem 1rem calc(104px + env(safe-area-inset-bottom,0px));}
+[data-device=mobile] h1{font-size:19px;}
+[data-device=mobile] #edit-btn{padding:0;width:var(--ctl);justify-content:center;font-size:0;gap:0;}
+[data-device=mobile] #edit-btn i{font-size:17px;}
+[data-device=mobile] .controls{flex-direction:column;align-items:stretch;gap:10px;}
+[data-device=mobile] .controls .sort-group{display:grid;grid-template-columns:1fr 1fr;}
+[data-device=mobile] .controls .order-label{margin-bottom:-4px;}
+[data-device=mobile] .filters,[data-device=mobile] .dfilters{flex-wrap:nowrap;overflow-x:auto;margin:0 -1rem 12px;padding:2px 1rem 6px;scrollbar-width:none;scroll-snap-type:x proximity;}
+[data-device=mobile] .filters::-webkit-scrollbar,[data-device=mobile] .dfilters::-webkit-scrollbar{display:none;}
+[data-device=mobile] .filter-btn,[data-device=mobile] .dfilter{flex:0 0 auto;scroll-snap-align:start;white-space:nowrap;min-height:40px;}
+[data-device=mobile] .grid,[data-device=mobile] .dgrid,[data-device=mobile] .cfg-body,[data-device=mobile] #page-mods{grid-template-columns:1fr;}
+[data-device=mobile] .stats-row{grid-template-columns:1fr 1fr;}
+[data-device=mobile] .stats-row .stat-card:first-child{grid-column:1/-1;}
+[data-device=mobile] .stat-card .stat-sub{display:none;}
+[data-device=mobile] .stat-card[data-pending]:hover::after{display:none;}
+[data-device=mobile] .card,[data-device=mobile] .dcard{min-height:56px;}
+[data-device=mobile] .dsc-toolbar{flex-direction:column;align-items:stretch;}
+[data-device=mobile] .dsc-toolbar .sort-group{display:grid;grid-template-columns:1fr 1fr;}
+[data-device=mobile] .chart-inner{height:220px;}
+[data-device=mobile] .cfg-row{padding:11px 14px;}
+[data-device=mobile] .ps5-grid{grid-template-columns:1fr;}
+[data-device=mobile] .page-nav{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:900;margin:0;padding:5px;border-radius:22px;gap:4px;box-shadow:var(--glass-shadow-lg);-webkit-backdrop-filter:var(--glass-blur-lg);backdrop-filter:var(--glass-blur-lg);}
+[data-device=mobile] .page-tab{flex-direction:column;gap:3px;padding:8px 4px;min-height:54px;font-size:10.5px;border-radius:17px;}
+[data-device=mobile] .page-tab i{font-size:20px;}
+[data-device=mobile] .page-tab .full{display:none;}[data-device=mobile] .page-tab .short{display:inline;}
+[data-device=mobile] .float-bubbles{position:static;justify-content:center;padding:0 0 1rem;}
+[data-device=mobile] .float-bubble{width:42px;height:42px;}
+@media (hover:none){.stat-card[data-pending]:hover::after{display:none;}}
 </style>
 </head>
 <body data-page="habilidades">
@@ -401,7 +487,7 @@
       <img src="https://i.imgur.com/0veeKSh.png" class="site-favicon" alt="eFootball">
       Habilidades eFootball de <a href="https://x.com/thinkiiCS" target="_blank" rel="noopener noreferrer">@thinkiiCS</a>
     </h1>
-    <button class="btn" id="edit-btn" onclick="window.open('https://github.com/thinkii/eFootball/edit/main/index.html#L709','_blank')"><i class="ti ti-edit"></i> Editar</button>
+    <button class="btn" id="edit-btn" onclick="window.open('https://github.com/thinkii/eFootball/edit/main/index.html#L775','_blank')"><i class="ti ti-edit"></i> Editar</button>
   </div>
 
   <div class="controls">
@@ -409,7 +495,7 @@
       <i class="ti ti-search"></i>
       <input id="search" type="text" placeholder="Buscar habilidad..." oninput="render()">
     </div>
-    <span class="order-label" style="font-size:12px;color:var(--text3)">Orden:</span>
+    <span class="order-label">Ordenar por</span>
     <div class="sort-group">
       <button class="sort-btn active" onclick="setSort('score')">Puntuación</button>
       <button class="sort-btn" onclick="setSort('alpha')">Alfabético</button>
@@ -418,10 +504,10 @@
 
   <!-- Page nav -->
   <div class="page-nav">
-    <button class="page-tab active" onclick="showPage('habilidades')"><i class="ti ti-ball-football" style="font-size:12px;margin-right:4px;vertical-align:-1px;"></i>Habilidades</button>
-    <button class="page-tab" onclick="showPage('configuraciones')"><i class="ti ti-settings" style="font-size:12px;margin-right:4px;vertical-align:-1px;"></i>Configuraciones</button>
-    <button class="page-tab" onclick="showPage('mods')"><i class="ti ti-puzzle" style="font-size:12px;margin-right:4px;vertical-align:-1px;"></i>Mods y archivos</button>
-    <button class="page-tab" onclick="showPage('descripcion')"><i class="ti ti-list-details" style="font-size:12px;margin-right:4px;vertical-align:-1px;"></i>Descripción habilidades</button>
+    <button class="page-tab active" onclick="showPage('habilidades')"><i class="ti ti-ball-football"></i><span class="full">Habilidades</span><span class="short">Habilidades</span></button>
+    <button class="page-tab" onclick="showPage('configuraciones')"><i class="ti ti-settings"></i><span class="full">Configuraciones</span><span class="short">Ajustes</span></button>
+    <button class="page-tab" onclick="showPage('mods')"><i class="ti ti-puzzle"></i><span class="full">Mods y archivos</span><span class="short">Mods</span></button>
+    <button class="page-tab" onclick="showPage('descripcion')"><i class="ti ti-list-details"></i><span class="full">Descripción habilidades</span><span class="short">Guía</span></button>
   </div>
 
   <!-- PAGE: Habilidades -->
@@ -808,7 +894,7 @@ function scrollToSection(cat) {
 function makeCard(name, desc, col) {
   const s = getScore(name);
   const count = s !== null ? s : 0;
-  return `<div class="card" style="border-left-color:${col.bar}" onclick="this.classList.toggle('open')">
+  return `<div class="card" style="--b:${col.bar}" onclick="this.classList.toggle('open')">
     <div class="card-top">
       <span class="card-name">${name}</span>
       <div class="card-right">
@@ -898,14 +984,7 @@ function renderChart() {
           // Make sure we're in "Todas" view first
           if (currentCat !== 'Todas') {
             setFilter('Todas');
-            document.querySelectorAll('.filter-btn').forEach(b => {
-              const c = CAT_COLORS[b.dataset.cat];
-              const active = b.classList.contains('active');
-              if (c) b.style.cssText = active
-                ? `background:${c.light};color:${c.text};font-weight:600;box-shadow:inset 0 0 0 1px ${c.bar}66,inset 0 1px 0 var(--glass-edge-soft),inset 0 0 0 0.5px var(--glass-edge),var(--glass-shadow)`
-                : `color:${c.text}`;
-              else b.style.cssText = active ? 'font-weight:600;color:var(--accent)' : '';
-            });
+            
             setTimeout(() => scrollToSection(cat), 100);
           } else {
             scrollToSection(cat);
@@ -942,7 +1021,7 @@ function render() {
       const icon = CAT_ICONS[cat]||'ti-star';
       const catCount = catSkills.reduce((sum,s) => sum + (getScore(s[0]) ?? 0), 0);
       const sectionId = 'section-' + cat.replace(/\s+/g, '-');
-      return `<div class="section" id="${sectionId}">
+      return `<div class="section" id="${sectionId}" style="--b:${col.bar}">
         <div class="section-title"><i class="ti ${icon}"></i>${cat}<span class="section-count">Total: ${catCount}</span></div>
         <div class="grid">${catSkills.map(([n,,d])=>makeCard(n,d,col)).join('')}</div>
       </div>`;
@@ -973,17 +1052,10 @@ cats.forEach(cat => {
   btn.dataset.cat = cat;
   const label = cat==='Todas' ? 'Todas' : (FILTER_LABELS[cat] || cat);
   btn.textContent = `${label} · ${catCount}`;
-  if (col) btn.style.cssText = `color:${col.text}`;
+  if (col) btn.style.setProperty('--b',col.bar);
   btn.addEventListener('click', () => {
     setFilter(cat);
-    document.querySelectorAll('.filter-btn').forEach(b => {
-      const c = CAT_COLORS[b.dataset.cat];
-      const active = b.classList.contains('active');
-      if (c) b.style.cssText = active
-        ? `background:${c.light};color:${c.text};font-weight:600;box-shadow:inset 0 0 0 1px ${c.bar}66,inset 0 1px 0 var(--glass-edge-soft),inset 0 0 0 0.5px var(--glass-edge),var(--glass-shadow)`
-        : `color:${c.text}`;
-      else b.style.cssText = active ? 'font-weight:600;color:var(--accent)' : '';
-    });
+    
   });
   filtersEl.appendChild(btn);
 });
@@ -1064,7 +1136,7 @@ function renderDesc(){
       (!q || s.slice(3, 8).concat(s[8]).join(' ').toLowerCase().includes(q)));
     if (!list.length) return '';
     total += list.length;
-    return `<div class="section"><div class="section-title"><i class="ti ${DFAM[f].i}"></i>${DFAM[f].l}<span class="section-count">${list.length}</span></div>
+    return `<div class="section" style="--b:${dColor(f).bar}"><div class="section-title"><i class="ti ${DFAM[f].i}"></i>${DFAM[f].l}<span class="section-count">${list.length}</span></div>
       <div class="dgrid">${list.map(dCard).join('')}</div></div>`;
   }).join('');
   document.getElementById('desc-content').innerHTML = html || '<div class="no-results"><i class="ti ti-search-off"></i><br>Sin resultados</div>';
